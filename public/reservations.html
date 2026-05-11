@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reservations - Smart Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Smart Library</div>
+        <div class="links">
+            <a href="dashboard.html">Home</a>
+            <a href="reservations.html" class="active">My Reservations</a>
+            <a href="#" id="logoutBtn" class="logout">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h2 style="margin-bottom: 20px;">My Reservations & History</h2>
+        <div class="table-container">
+            <table class="data-table" id="resTable">
+                <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Reservation Date</th>
+                        <th>Issue Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Injected via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadMyReservations);
+    </script>
+</body>
+</html>

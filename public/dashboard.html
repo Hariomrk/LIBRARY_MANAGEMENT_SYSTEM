@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Smart Library</div>
+        <div class="links">
+            <a href="dashboard.html" class="active">Home</a>
+            <a href="reservations.html">My Reservations</a>
+            <a href="#" id="logoutBtn" class="logout">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="header-banner">
+            <h2 id="welcomeMsg">Welcome, Student</h2>
+            <p>Browse and reserve books from the library catalogue.</p>
+        </div>
+        
+        <div class="search-bar">
+            <input type="text" id="searchBook" placeholder="Search books by title or author...">
+        </div>
+        
+        <h3>Available Books</h3>
+        <div class="book-grid" id="bookGrid">
+            <!-- Books injected by JS -->
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const student = JSON.parse(localStorage.getItem('student'));
+            if(!student) {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('welcomeMsg').innerText = 'Welcome, ' + student.name;
+                loadBooks();
+            }
+        });
+    </script>
+</body>
+</html>

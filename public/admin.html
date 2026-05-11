@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smart Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Admin Panel</div>
+        <div class="links">
+            <a href="admin.html" class="active">Dashboard</a>
+            <a href="#" id="adminLogoutBtn" class="logout">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h2 style="color: var(--primary);">Admin Dashboard</h2>
+        
+        <div class="admin-section">
+            <h3>Add New Book</h3>
+            <form id="addBookForm" class="inline-form">
+                <input type="text" id="bookTitle" placeholder="Book Title" required>
+                <input type="text" id="bookAuthor" placeholder="Author" required>
+                <input type="text" id="bookCategory" placeholder="Category" required>
+                <button type="submit">Add Book</button>
+            </form>
+        </div>
+
+        <div class="admin-section">
+            <h3>All Reservations / Issued Books</h3>
+            <div class="table-container">
+                <table class="data-table" id="adminResTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student Name</th>
+                            <th>Book Title</th>
+                            <th>Date Reserved</th>
+                            <th>Date Issued</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data fetched from API -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const admin = JSON.parse(localStorage.getItem('admin'));
+            if(!admin) window.location.href = 'admin-login.html';
+            loadAdminData();
+        });
+    </script>
+</body>
+</html>

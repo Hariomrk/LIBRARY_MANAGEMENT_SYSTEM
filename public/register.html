@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Smart Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container auth-container">
+        <h2 style="text-align: center; color: var(--primary);">Smart Library</h2>
+        <h3 style="text-align: center; color: var(--text-light); margin-bottom: 30px;">Student Registration</h3>
+        <form id="registerForm">
+            <input type="text" id="regName" placeholder="Full Name" required>
+            <input type="email" id="regEmail" placeholder="Email Address" required>
+            <input type="password" id="regPassword" placeholder="Password" required>
+            <input type="text" id="regRfid" placeholder="RFID UID (Optional)" title="Scan your card to get the UID or enter manually">
+            <button type="submit">Register</button>
+        </form>
+        <div style="text-align: center; margin-top: 20px;">
+            <p>Already have an account? <a href="login.html">Login here</a></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
